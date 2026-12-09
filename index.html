@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>黃德成 — 導演 / 攝影 | 作品集</title>
+<meta name="description" content="黃德成導演作品集：劇情短片與攝影。Film & Photography Portfolio.">
+<style>
+  :root{
+    --bg:#0b0b0d;
+    --bg2:#111114;
+    --ink:#e8e6e1;
+    --ink-dim:#9a9893;
+    --line:rgba(232,230,225,.14);
+    --red:#c0392b;
+    --serif:"Songti SC","Noto Serif CJK SC","SimSun",Georgia,serif;
+    --sans:"PingFang SC","Microsoft YaHei",Helvetica,Arial,sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);color:var(--ink);
+    font-family:var(--sans);
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  /* 胶片颗粒 */
+  body::after{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:9999;
+    opacity:.05;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  }
+
+  /* ===== 导航 ===== */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    display:flex;justify-content:space-between;align-items:center;
+    padding:20px 32px;
+    background:linear-gradient(to bottom,rgba(11,11,13,.92),rgba(11,11,13,0));
+    font-size:13px;letter-spacing:.18em;
+  }
+  nav .logo{font-family:var(--serif);font-size:17px;letter-spacing:.3em;text-decoration:none;color:var(--ink)}
+  nav ul{display:flex;gap:32px;list-style:none}
+  nav a{color:var(--ink-dim);text-decoration:none;transition:color .3s}
+  nav a:hover{color:var(--ink)}
+  @media(max-width:640px){
+    nav{padding:16px 18px}
+    nav .logo{font-size:14px;letter-spacing:.15em;white-space:nowrap}
+    nav ul{gap:16px;font-size:12px}
+    nav ul a{white-space:nowrap}
+    .hero .sub{letter-spacing:.3em;text-indent:.3em;font-size:12px;padding:0 12px}
+  }
+
+  /* ===== 取景框角标 ===== */
+  .vf-corner{position:absolute;width:26px;height:26px;border:1px solid rgba(232,230,225,.35)}
+  .vf-tl{top:18px;left:18px;border-right:0;border-bottom:0}
+  .vf-tr{top:18px;right:18px;border-left:0;border-bottom:0}
+  .vf-bl{bottom:18px;left:18px;border-right:0;border-top:0}
+  .vf-br{bottom:18px;right:18px;border-left:0;border-top:0}
+
+  /* ===== Hero ===== */
+  .hero{
+    position:relative;height:100svh;min-height:560px;
+    display:flex;flex-direction:column;justify-content:center;align-items:center;
+    text-align:center;overflow:hidden;
+  }
+  .hero-bg{
+    position:absolute;inset:0;
+    background:url("assets/hero-bg.jpg") center/cover no-repeat;
+    opacity:.85;
+  }
+  .hero-bg::after{
+    content:"";position:absolute;inset:0;
+    background:radial-gradient(ellipse at center,transparent 30%,rgba(5,5,7,.85) 100%);
+  }
+  .hero-inner{position:relative;z-index:2;padding:0 24px}
+  .hero .rec{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:12px;letter-spacing:.3em;color:var(--ink-dim);
+    border:1px solid var(--line);padding:6px 14px;margin-bottom:28px;
+  }
+  .rec::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--red);animation:blink 1.4s infinite}
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:.15}}
+  .hero h1{
+    font-family:var(--serif);
+    font-size:clamp(44px,9vw,110px);
+    font-weight:600;letter-spacing:.22em;text-indent:.22em;
+    line-height:1.1;
+  }
+  .hero .sub{
+    margin-top:22px;font-size:14px;letter-spacing:.5em;text-indent:.5em;color:var(--ink-dim);
+  }
+  .reel-btn{
+    margin-top:38px;display:inline-flex;align-items:center;gap:10px;
+    padding:15px 34px;border:1px solid rgba(232,230,225,.5);background:rgba(11,11,13,.45);
+    color:var(--ink);font-size:13px;letter-spacing:.3em;cursor:pointer;
+    backdrop-filter:blur(4px);transition:background .35s,border-color .35s,transform .35s;
+    font-family:var(--sans);
+  }
+  .reel-btn:hover{background:var(--red);border-color:var(--red);transform:scale(1.04)}
+  .hero .scroll{
+    position:absolute;bottom:34px;left:50%;transform:translateX(-50%);
+    font-size:11px;letter-spacing:.35em;color:var(--ink-dim);z-index:2;
+    animation:float 2.6s ease-in-out infinite;
+  }
+  @keyframes float{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,8px)}}
+
+  /* ===== 通用 section ===== */
+  section{padding:110px 32px;max-width:1200px;margin:0 auto}
+  .sec-head{display:flex;align-items:baseline;gap:20px;margin-bottom:56px;border-bottom:1px solid var(--line);padding-bottom:20px}
+  .sec-head .no{font-family:var(--serif);color:var(--ink-dim);font-size:14px;letter-spacing:.2em}
+  .sec-head h2{font-family:var(--serif);font-size:clamp(26px,4vw,40px);letter-spacing:.25em;font-weight:600}
+  .sec-head .en{margin-left:auto;font-size:12px;letter-spacing:.3em;color:var(--ink-dim)}
+
+  /* ===== 影片 ===== */
+  .films{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:28px}
+  .film{
+    position:relative;background:var(--bg2);border:1px solid var(--line);
+    cursor:pointer;overflow:hidden;
+    opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s;
+  }
+  .film.show{opacity:1;transform:none}
+  .film .thumb{position:relative;aspect-ratio:2/3;overflow:hidden}
+  .film .thumb img{
+    width:100%;height:100%;object-fit:cover;display:block;
+    filter:saturate(.9) contrast(1.03);
+    transition:transform .8s cubic-bezier(.2,.8,.2,1),filter .5s;
+  }
+  .film:hover .thumb img{transform:scale(1.045);filter:saturate(1) contrast(1.05)}
+  .film .play{
+    position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    background:rgba(5,5,7,.25);transition:background .4s;
+  }
+  .film:hover .play{background:rgba(5,5,7,.05)}
+  .play span{
+    width:64px;height:64px;border-radius:50%;border:1px solid rgba(232,230,225,.6);
+    display:flex;align-items:center;justify-content:center;
+    background:rgba(11,11,13,.55);backdrop-filter:blur(4px);
+    transition:transform .4s,background .4s;
+  }
+  .film:hover .play span{transform:scale(1.1);background:rgba(192,57,43,.85);border-color:transparent}
+  .play svg{margin-left:3px}
+  .film .meta{padding:18px 18px 22px}
+  .film .meta .yr{font-size:11px;letter-spacing:.3em;color:var(--red)}
+  .film .meta h3{font-family:var(--serif);font-size:21px;margin:8px 0 6px;letter-spacing:.06em}
+  .film .meta .role{font-size:12px;letter-spacing:.2em;color:var(--ink-dim)}
+  .film .badge{
+    position:absolute;top:14px;left:14px;z-index:2;
+    font-size:11px;letter-spacing:.25em;color:var(--ink);
+    background:rgba(11,11,13,.7);border:1px solid var(--line);padding:4px 10px;
+  }
+
+  /* ===== 照片 ===== */
+  .photos{columns:3;column-gap:16px}
+  @media(max-width:900px){.photos{columns:2}}
+  @media(max-width:560px){.photos{columns:1}}
+  .ph-item{
+    break-inside:avoid;margin-bottom:16px;overflow:hidden;cursor:zoom-in;
+    border:1px solid var(--line);background:var(--bg2);position:relative;
+  }
+  .ph-item img{
+    width:100%;display:block;
+    filter:saturate(.92) contrast(1.02);
+    transition:transform .7s cubic-bezier(.2,.8,.2,1),filter .5s;
+  }
+  .ph-item:hover img{transform:scale(1.03);filter:saturate(1) contrast(1.04)}
+  .ph-item::after{
+    content:attr(data-cap);
+    position:absolute;left:0;right:0;bottom:0;padding:26px 14px 12px;
+    font-size:11px;letter-spacing:.3em;color:var(--ink);
+    background:linear-gradient(transparent,rgba(5,5,7,.8));
+    opacity:0;transition:opacity .4s;
+  }
+  .ph-item:hover::after{opacity:1}
+
+  /* 照片灯箱 */
+  .lightbox{
+    position:fixed;inset:0;z-index:1001;display:none;
+    background:rgba(5,5,7,.94);backdrop-filter:blur(6px);
+    align-items:center;justify-content:center;
+  }
+  .lightbox.open{display:flex}
+  .lightbox img{max-width:92vw;max-height:86vh;object-fit:contain;border:1px solid var(--line)}
+  .lb-btn{
+    position:absolute;top:50%;transform:translateY(-50%);
+    width:52px;height:52px;border:1px solid var(--line);border-radius:50%;
+    background:rgba(11,11,13,.6);color:var(--ink);font-size:18px;cursor:pointer;
+    transition:background .3s,border-color .3s;
+  }
+  .lb-btn:hover{background:var(--red);border-color:var(--red)}
+  .lb-prev{left:22px}.lb-next{right:22px}
+  .lb-close{position:absolute;top:22px;right:22px;transform:none}
+  .lb-cap{
+    position:absolute;bottom:26px;left:50%;transform:translateX(-50%);
+    font-size:12px;letter-spacing:.35em;color:var(--ink-dim);white-space:nowrap;
+  }
+
+  /* ===== 关于 / 联系 ===== */
+  .about p{
+    font-family:var(--serif);font-size:clamp(17px,2.4vw,22px);
+    line-height:2.1;letter-spacing:.08em;color:var(--ink);max-width:760px;
+  }
+  .about .sig{margin-top:36px;font-size:12px;letter-spacing:.35em;color:var(--ink-dim)}
+  .contact-list{display:flex;flex-wrap:wrap;gap:18px;margin-top:8px}
+  .contact-list a{
+    display:inline-block;padding:14px 26px;border:1px solid var(--line);
+    color:var(--ink);text-decoration:none;font-size:13px;letter-spacing:.25em;
+    transition:background .35s,color .35s,border-color .35s;
+    min-width:230px;text-align:center;
+  }
+  .contact-list a.mail{letter-spacing:.05em}
+  .contact-list a.mail .lab{letter-spacing:.03em;word-break:break-all}
+  .contact-list a:hover{background:var(--ink);color:#0b0b0d;border-color:var(--ink)}
+  .contact-list a .lab{display:block;font-size:10px;color:var(--ink-dim);letter-spacing:.3em;margin-top:6px;transition:color .35s}
+  .contact-list a:hover .lab{color:#444}
+
+  footer{
+    border-top:1px solid var(--line);padding:34px 32px;text-align:center;
+    font-size:11px;letter-spacing:.3em;color:var(--ink-dim);
+  }
+
+  /* ===== 播放弹窗 ===== */
+  .modal{
+    position:fixed;inset:0;z-index:1000;display:none;
+    align-items:center;justify-content:center;
+    background:rgba(5,5,7,.9);backdrop-filter:blur(6px);padding:20px;
+  }
+  .modal.open{display:flex}
+  .modal-box{width:min(960px,100%);position:relative}
+  .modal-box .frame{aspect-ratio:16/9;background:#000;border:1px solid var(--line)}
+  .modal-box iframe{width:100%;height:100%;border:0;display:block}
+  .modal-box video{width:100%;height:100%;display:block;background:#000}
+  .modal-close{
+    position:absolute;top:-46px;right:0;background:none;border:none;color:var(--ink);
+    font-size:13px;letter-spacing:.3em;cursor:pointer;padding:8px;
+  }
+  .modal-title{font-size:12px;letter-spacing:.3em;color:var(--ink-dim);margin-top:14px}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="#top">黃德成</a>
+  <ul>
+    <li><a href="#directed">導演作品</a></li>
+    <li><a href="#produced">製片作品</a></li>
+    <li><a href="#photos">照片 PHOTOS</a></li>
+    <li><a href="#about">關於 ABOUT</a></li>
+    <li><a href="#contact">聯繫 CONTACT</a></li>
+  </ul>
+</nav>
+
+<!-- 首屏 -->
+<header class="hero" id="top">
+  <div class="hero-bg"></div>
+  <span class="vf-corner vf-tl"></span><span class="vf-corner vf-tr"></span>
+  <span class="vf-corner vf-bl"></span><span class="vf-corner vf-br"></span>
+  <div class="hero-inner">
+    <div class="rec">REC · PORTFOLIO</div>
+    <h1>黃德成</h1>
+    <p class="sub">導演 / 攝影 — FILM & PHOTOGRAPHY</p>
+    <button class="reel-btn" id="reelBtn" type="button">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+      播放混剪 · SHOWREEL
+    </button>
+  </div>
+  <div class="scroll">SCROLL ▾</div>
+</header>
+
+<!-- 导演作品 -->
+<section id="directed">
+  <div class="sec-head">
+    <span class="no">01</span><h2>導演作品</h2><span class="en">DIRECTED</span>
+  </div>
+  <div class="films">
+    <article class="film" data-bvid="BV1VR1xzhEhU" data-title="《十五分的危險》 2023 · 導演/攝影/編劇">
+      <span class="badge">導演</span>
+      <div class="thumb">
+        <img src="assets/poster-fifteen.jpg" alt="《十五分的危險》海報" loading="lazy">
+        <div class="play"><span><svg width="20" height="20" viewBox="0 0 24 24" fill="#e8e6e1"><path d="M8 5v14l11-7z"/></svg></span></div>
+      </div>
+      <div class="meta">
+        <span class="yr">2023</span>
+        <h3>十五分的危險</h3>
+        <p class="role">導演 / 攝影 / 編劇 · 劇情短片</p>
+      </div>
+    </article>
+
+    <article class="film" data-bvid="BV1gr4y1e77M" data-title="《好奇心害死貓》 2022 · 導演/編劇">
+      <span class="badge">導演</span>
+      <div class="thumb">
+        <img src="assets/poster-curiosity.jpg" alt="《好奇心害死貓》海報" loading="lazy">
+        <div class="play"><span><svg width="20" height="20" viewBox="0 0 24 24" fill="#e8e6e1"><path d="M8 5v14l11-7z"/></svg></span></div>
+      </div>
+      <div class="meta">
+        <span class="yr">2022</span>
+        <h3>好奇心害死貓</h3>
+        <p class="role">導演 / 編劇 · 劇情短片</p>
+      </div>
+    </article>
+
+    <article class="film" data-bvid="BV19R1xz8ENb" data-title="《頭獎三億五千萬》 2022 · 執行導演">
+      <span class="badge">執行導演</span>
+      <div class="thumb">
+        <img src="assets/poster-three-billion.jpg" alt="《頭獎三億五千萬》海報" loading="lazy">
+        <div class="play"><span><svg width="20" height="20" viewBox="0 0 24 24" fill="#e8e6e1"><path d="M8 5v14l11-7z"/></svg></span></div>
+      </div>
+      <div class="meta">
+        <span class="yr">2022</span>
+        <h3>頭獎三億五千萬</h3>
+        <p class="role">執行導演 · 劇情短片</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- 制片作品 -->
+<section id="produced">
+  <div class="sec-head">
+    <span class="no">02</span><h2>製片作品</h2><span class="en">PRODUCED / VFX</span>
+  </div>
+  <div class="films">
+    <article class="film" data-title="《鏢人：風起大漠 Blades of the Guardians》 2026 · 院線電影 · 視效製片">
+      <span class="badge">視效製片</span>
+      <div class="thumb">
+        <img src="assets/poster-biaoren.jpg" alt="《鏢人：風起大漠》海報" loading="lazy">
+        <div class="play"><span><svg width="20" height="20" viewBox="0 0 24 24" fill="#e8e6e1"><path d="M12 5v14M5 12h14" stroke="#e8e6e1" stroke-width="2" fill="none"/></svg></span></div>
+      </div>
+      <div class="meta">
+        <span class="yr">2026</span>
+        <h3>鏢人：風起大漠</h3>
+        <p class="role">視效製片 · 院線電影（袁和平執導 / 吳京監製）</p>
+      </div>
+    </article>
+
+    <article class="film" data-title="《春暉 The Perfect You》 2026 · vivo年度短片 · 視效製片">
+      <span class="badge">視效製片</span>
+      <div class="thumb">
+        <img src="assets/poster-chunhui.jpg" alt="《春暉》海報 · 譚松韻主演" loading="lazy">
+        <div class="play"><span><svg width="20" height="20" viewBox="0 0 24 24" fill="#e8e6e1"><path d="M12 5v14M5 12h14" stroke="#e8e6e1" stroke-width="2" fill="none"/></svg></span></div>
+      </div>
+      <div class="meta">
+        <span class="yr">2026</span>
+        <h3>春暉 <span style="font-size:13px;color:var(--ink-dim)">The Perfect You</span></h3>
+        <p class="role">視效製片 · vivo 年度短片（滕叢叢執導 / 譚松韻主演）</p>
+      </div>
+    </article>
+
+    <article class="film" data-title="《過家家 Unexpected Family》 2026 · 院線電影 · 視效統籌">
+      <span class="badge">視效統籌</span>
+      <div class="thumb">
+        <img src="assets/poster-family.jpg" alt="《過家家》海報" loading="lazy">
+        <div class="play"><span><svg width="20" height="20" viewBox="0 0 24 24" fill="#e8e6e1"><path d="M12 5v14M5 12h14" stroke="#e8e6e1" stroke-width="2" fill="none"/></svg></span></div>
+      </div>
+      <div class="meta">
+        <span class="yr">2026</span>
+        <h3>過家家</h3>
+        <p class="role">視效統籌 · 院線電影（李太言執導 / 韓三平監製 / 成龍主演）</p>
+      </div>
+    </article>
+
+    <article class="film" data-title="《營救飛虎 Against All Odds》 2025 · 院線電影 · 製片助理">
+      <span class="badge">製片助理</span>
+      <div class="thumb">
+        <img src="assets/poster-rescue.jpg" alt="《營救飛虎》海報" loading="lazy">
+        <div class="play"><span><svg width="20" height="20" viewBox="0 0 24 24" fill="#e8e6e1"><path d="M12 5v14M5 12h14" stroke="#e8e6e1" stroke-width="2" fill="none"/></svg></span></div>
+      </div>
+      <div class="meta">
+        <span class="yr">2025</span>
+        <h3>營救飛虎</h3>
+        <p class="role">製片助理 · 院線電影（劉浩良執導 / 黃建新監製）</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- 照片 -->
+<section id="photos">
+  <div class="sec-head">
+    <span class="no">03</span><h2>照片</h2><span class="en">PHOTOGRAPHY</span>
+  </div>
+  <div class="photos">
+    <div class="ph-item" data-cap="大三巴右街 · 澳門"><img src="assets/photos/p01.jpg" alt="大三巴右街" loading="lazy"></div>
+    <div class="ph-item" data-cap="舉杯"><img src="assets/photos/p02.jpg" alt="舉杯" loading="lazy"></div>
+    <div class="ph-item" data-cap="白沙發"><img src="assets/photos/p03.jpg" alt="白沙發" loading="lazy"></div>
+    <div class="ph-item" data-cap="藍皮書"><img src="assets/photos/p04.jpg" alt="藍皮書" loading="lazy"></div>
+    <div class="ph-item" data-cap="投影"><img src="assets/photos/p05.jpg" alt="投影" loading="lazy"></div>
+    <div class="ph-item" data-cap="兔子"><img src="assets/photos/p06.jpg" alt="兔子" loading="lazy"></div>
+    <div class="ph-item" data-cap="聖誕"><img src="assets/photos/p07.jpg" alt="聖誕" loading="lazy"></div>
+    <div class="ph-item" data-cap="暮色燈"><img src="assets/photos/p08.jpg" alt="暮色燈" loading="lazy"></div>
+    <div class="ph-item" data-cap="夜騎樓"><img src="assets/photos/p09.jpg" alt="夜騎樓" loading="lazy"></div>
+    <div class="ph-item" data-cap="滑板少年"><img src="assets/photos/p10.jpg" alt="滑板少年" loading="lazy"></div>
+    <div class="ph-item" data-cap="林蔭道"><img src="assets/photos/p11.jpg" alt="林蔭道" loading="lazy"></div>
+    <div class="ph-item" data-cap="白衣"><img src="assets/photos/p12.jpg" alt="白衣" loading="lazy"></div>
+    <div class="ph-item" data-cap="石階"><img src="assets/photos/p13.jpg" alt="石階" loading="lazy"></div>
+    <div class="ph-item" data-cap="窗邊"><img src="assets/photos/p14.jpg" alt="窗邊" loading="lazy"></div>
+    <div class="ph-item" data-cap="海灘"><img src="assets/photos/p15.jpg" alt="海灘" loading="lazy"></div>
+    <div class="ph-item" data-cap="窗上落日"><img src="assets/photos/p16.jpg" alt="窗上落日" loading="lazy"></div>
+    <div class="ph-item" data-cap="螺旋"><img src="assets/photos/p17.jpg" alt="螺旋" loading="lazy"></div>
+  </div>
+</section>
+
+<!-- 关于 -->
+<section id="about" class="about">
+  <div class="sec-head">
+    <span class="no">04</span><h2>關於</h2><span class="en">ABOUT</span>
+  </div>
+  <p>
+    我是黃德成，導演、攝影，也是製片。<br><br>
+    我拍劇情片也拍照，關心光線落在普通人身上的樣子，關心夜裡街道的沉默，關心一個人走到鏡頭前的那幾秒。<br><br>
+    做製片，我希望在幕後把流程和劇組打理妥當，陪導演把一部好作品真正做出來。<br><br>
+    這裡是我的作品歸檔，像一間只開燈的小放映廳，台前的影像與幕後的協作，都留在這裡。
+  </p>
+  <p class="sig">DIRECTOR / DIRECTOR OF PHOTOGRAPHY · BASED IN CHINA</p>
+</section>
+
+<!-- 联系 -->
+<section id="contact">
+  <div class="sec-head">
+    <span class="no">05</span><h2>聯繫</h2><span class="en">CONTACT</span>
+  </div>
+  <div class="contact-list">
+    <a href="https://space.bilibili.com/1880909637" target="_blank" rel="noopener">B 站<span class="lab">@tak_seng</span></a>
+    <a href="#" onclick="return false">微信<span class="lab">asd1342354675</span></a>
+    <a class="mail" href="mailto:qweasd1342354675@gmail.com">郵箱<span class="lab">qweasd1342354675@gmail.com</span></a>
+  </div>
+</section>
+
+<footer>© 2026 HUANG DECENG — FILM & PHOTOGRAPHY · 黑白放映廳</footer>
+
+<!-- 混剪播放 -->
+<div class="modal" id="reelModal">
+  <div class="modal-box">
+    <button class="modal-close" id="reelClose">✕ 關閉 ESC</button>
+    <div class="frame"><video id="reelVideo" src="assets/showreel.mp4" controls playsinline preload="metadata"></video></div>
+    <p class="modal-title">導演作品混剪 · SHOWREEL 2022–2026</p>
+  </div>
+</div>
+
+<!-- 播放弹窗 -->
+<div class="modal" id="modal">
+  <div class="modal-box">
+    <button class="modal-close" id="modalClose">✕ 關閉 ESC</button>
+    <div class="frame"><iframe id="player" allowfullscreen></iframe></div>
+    <p class="modal-title" id="modalTitle"></p>
+  </div>
+</div>
+
+<script>
+  // 滚动淡入（带兜底：不支持或 1.2 秒内未触发则直接显示）
+  const films=document.querySelectorAll('.film');
+  if('IntersectionObserver' in window){
+    const io = new IntersectionObserver(es=>{
+      es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('show'); io.unobserve(e.target);} });
+    },{threshold:.15});
+    films.forEach(el=>io.observe(el));
+    setTimeout(()=>films.forEach(el=>el.classList.add('show')),1200);
+  }else{
+    films.forEach(el=>el.classList.add('show'));
+  }
+
+  // 播放
+  const modal=document.getElementById('modal'),
+        iframe=document.getElementById('player'),
+        mTitle=document.getElementById('modalTitle');
+  // 照片灯箱
+  const phItems=[...document.querySelectorAll('.ph-item')];
+  const lb=document.createElement('div');
+  lb.className='lightbox';
+  lb.innerHTML='<button class="lb-btn lb-close" aria-label="關閉">✕</button>'
+    +'<button class="lb-btn lb-prev" aria-label="上一張">‹</button>'
+    +'<img alt="">'
+    +'<button class="lb-btn lb-next" aria-label="下一張">›</button>'
+    +'<div class="lb-cap"></div>';
+  document.body.appendChild(lb);
+  const lbImg=lb.querySelector('img'), lbCap=lb.querySelector('.lb-cap');
+  let lbIdx=0;
+  function showPhoto(i){
+    lbIdx=(i+phItems.length)%phItems.length;
+    lbImg.src=phItems[lbIdx].querySelector('img').src;
+    lbCap.textContent=phItems[lbIdx].dataset.cap+' · '+(lbIdx+1)+' / '+phItems.length;
+  }
+  phItems.forEach((el,i)=>el.addEventListener('click',()=>{
+    showPhoto(i); lb.classList.add('open'); document.body.style.overflow='hidden';
+  }));
+  function closeLb(){ lb.classList.remove('open'); document.body.style.overflow=''; }
+  lb.querySelector('.lb-close').addEventListener('click',closeLb);
+  lb.querySelector('.lb-prev').addEventListener('click',()=>showPhoto(lbIdx-1));
+  lb.querySelector('.lb-next').addEventListener('click',()=>showPhoto(lbIdx+1));
+  lb.addEventListener('click',e=>{ if(e.target===lb) closeLb(); });
+
+  // 混剪按鈕：本地視頻
+  const reelBtn=document.getElementById('reelBtn');
+  const reelModal=document.getElementById('reelModal');
+  const reelVideo=document.getElementById('reelVideo');
+  if(reelBtn){
+    reelBtn.addEventListener('click',()=>{
+      reelModal.classList.add('open');
+      document.body.style.overflow='hidden';
+      reelVideo.currentTime=0;
+      reelVideo.play();
+    });
+  }
+  function closeReel(){
+    reelModal.classList.remove('open');
+    reelVideo.pause();
+    document.body.style.overflow='';
+  }
+  document.getElementById('reelClose').addEventListener('click',closeReel);
+  reelModal.addEventListener('click',e=>{ if(e.target===reelModal) closeReel(); });
+
+  document.querySelectorAll('.film').forEach(f=>{
+    f.addEventListener('click',()=>{
+      const bvid=f.dataset.bvid;
+      if(bvid){
+        iframe.src='https://player.bilibili.com/player.html?bvid='+bvid+'&autoplay=1';
+      }else{
+        // 无公开链接：放大展示海报
+        const poster=f.querySelector('img').src;
+        iframe.srcdoc='<body style="margin:0;background:#000;display:flex;align-items:center;justify-content:center;height:100vh"><img src="'+poster+'" style="max-width:100%;max-height:100vh;object-fit:contain"></body>';
+      }
+      mTitle.textContent=f.dataset.title;
+      modal.classList.add('open');
+      document.body.style.overflow='hidden';
+    });
+  });
+  function closeModal(){
+    modal.classList.remove('open');
+    iframe.src=''; iframe.srcdoc=''; document.body.style.overflow='';
+  }
+  document.getElementById('modalClose').addEventListener('click',closeModal);
+  modal.addEventListener('click',e=>{ if(e.target===modal) closeModal(); });
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape'){ closeModal(); if(typeof closeLb==='function') closeLb(); if(typeof closeReel==='function') closeReel(); }
+    if(lb.classList.contains('open')){
+      if(e.key==='ArrowLeft') showPhoto(lbIdx-1);
+      if(e.key==='ArrowRight') showPhoto(lbIdx+1);
+    }
+  });
+</script>
+</body>
+</html>
