@@ -194,6 +194,17 @@
     position:absolute;bottom:26px;left:50%;transform:translateX(-50%);
     font-size:12px;letter-spacing:.35em;color:var(--ink-dim);white-space:nowrap;
   }
+  .lb-tabs{
+    position:absolute;bottom:60px;left:50%;transform:translateX(-50%);
+    display:flex;gap:0;border:1px solid var(--line);background:rgba(11,11,13,.8);
+  }
+  .lb-tabs button{
+    padding:10px 26px;background:none;border:none;color:var(--ink-dim);
+    font-size:12px;letter-spacing:.25em;cursor:pointer;font-family:var(--sans);
+    transition:background .3s,color .3s;
+  }
+  .lb-tabs button.on{background:var(--ink);color:#0b0b0d}
+  .lb-tabs button:hover:not(.on){color:var(--ink)}
 
   /* ===== 关于 / 联系 ===== */
   .about p{
@@ -210,6 +221,15 @@
   }
   .contact-list a.mail{letter-spacing:.05em}
   .contact-list a.mail .lab{letter-spacing:.03em;word-break:break-all}
+  .mail-bar{
+    display:flex;justify-content:space-between;align-items:center;gap:16px;
+    margin-top:18px;padding:18px 24px;border:1px solid var(--line);
+    color:var(--ink);text-decoration:none;max-width:560px;
+    transition:background .35s,border-color .35s;
+  }
+  .mail-bar:hover{background:var(--ink);color:#0b0b0d;border-color:var(--ink)}
+  .mail-label{font-size:12px;letter-spacing:.3em}
+  .mail-addr{font-size:15px;letter-spacing:.06em;font-family:var(--sans)}
   .contact-list a:hover{background:var(--ink);color:#0b0b0d;border-color:var(--ink)}
   .contact-list a .lab{display:block;font-size:10px;color:var(--ink-dim);letter-spacing:.3em;margin-top:6px;transition:color .35s}
   .contact-list a:hover .lab{color:#444}
@@ -320,7 +340,7 @@
     <span class="no">02</span><h2>製片作品</h2><span class="en">PRODUCED / VFX</span>
   </div>
   <div class="films">
-    <article class="film" data-title="《鏢人：風起大漠 Blades of the Guardians》 2026 · 院線電影 · 視效製片">
+    <article class="film" data-credits="credits-biaoren.jpg" data-title="《鏢人：風起大漠 Blades of the Guardians》 2026 · 院線電影 · 視效製片 · 點開可查看幕後名單">
       <span class="badge">視效製片</span>
       <div class="thumb">
         <img src="poster-biaoren.jpg" alt="《鏢人：風起大漠》海報" loading="lazy">
@@ -333,7 +353,7 @@
       </div>
     </article>
 
-    <article class="film" data-title="《春暉 The Perfect You》 2026 · vivo年度短片 · 視效製片">
+    <article class="film" data-credits="credits-chunhui.jpg" data-title="《春暉 The Perfect You》 2026 · vivo年度短片 · 視效製片 · 點開可查看幕後名單">
       <span class="badge">視效製片</span>
       <div class="thumb">
         <img src="poster-chunhui.jpg" alt="《春暉》海報 · 譚松韻主演" loading="lazy">
@@ -346,7 +366,7 @@
       </div>
     </article>
 
-    <article class="film" data-title="《過家家 Unexpected Family》 2026 · 院線電影 · 視效統籌">
+    <article class="film" data-credits="credits-family.jpg" data-title="《過家家 Unexpected Family》 2026 · 院線電影 · 視效統籌 · 點開可查看幕後名單">
       <span class="badge">視效統籌</span>
       <div class="thumb">
         <img src="poster-family.jpg" alt="《過家家》海報" loading="lazy">
@@ -359,7 +379,7 @@
       </div>
     </article>
 
-    <article class="film" data-title="《營救飛虎 Against All Odds》 2025 · 院線電影 · 製片助理">
+    <article class="film" data-credits="credits-rescue.jpg" data-title="《營救飛虎 Against All Odds》 2025 · 院線電影 · 製片助理 · 點開可查看幕後名單">
       <span class="badge">製片助理</span>
       <div class="thumb">
         <img src="poster-rescue.jpg" alt="《營救飛虎》海報" loading="lazy">
@@ -422,8 +442,11 @@
   <div class="contact-list">
     <a href="https://space.bilibili.com/1880909637" target="_blank" rel="noopener">B 站<span class="lab">@tak_seng</span></a>
     <a href="#" onclick="return false">微信<span class="lab">asd1342354675</span></a>
-    <a class="mail" href="/cdn-cgi/l/email-protection#2f5e584a4e5c4b1e1c1b1d1c1a1b19181a6f48424e4643014c4042">郵箱<span class="lab"><span class="__cf_email__" data-cfemail="80f1f7e5e1f3e4b1b3b4b2b3b5b4b6b7b5c0e7ede1e9ecaee3efed">[email&#160;protected]</span></span></a>
   </div>
+  <a class="mail-bar" href="mailto:1635228715@qq.com">
+    <span class="mail-label">郵箱 EMAIL</span>
+    <span class="mail-addr">1635228715@qq.com</span>
+  </a>
 </section>
 
 <footer>© 2026 HUANG DECENG — FILM & PHOTOGRAPHY · 黑白放映廳</footer>
@@ -446,7 +469,7 @@
   </div>
 </div>
 
-<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+<script>
   // 滚动淡入（带兜底：不支持或 1.2 秒内未触发则直接显示）
   const films=document.querySelectorAll('.film');
   if('IntersectionObserver' in window){
@@ -509,19 +532,55 @@
   document.getElementById('reelClose').addEventListener('click',closeReel);
   reelModal.addEventListener('click',e=>{ if(e.target===reelModal) closeReel(); });
 
+  // 海報 + 幕後名單燈箱
+  const clb=document.createElement('div');
+  clb.className='lightbox';
+  clb.innerHTML='<button class="lb-btn lb-close" aria-label="關閉">✕</button>'
+    +'<button class="lb-btn lb-prev" aria-label="海報">海報</button>'
+    +'<img alt="">'
+    +'<button class="lb-btn lb-next" aria-label="幕後名單">名單</button>'
+    +'<div class="lb-tabs"><button class="t-poster on">海報</button><button class="t-credits">幕後名單</button></div>'
+    +'<div class="lb-cap"></div>';
+  document.body.appendChild(clb);
+  const clbImg=clb.querySelector('img'), clbCap=clb.querySelector('.lb-cap');
+  const clbTP=clb.querySelector('.t-poster'), clbTC=clb.querySelector('.t-credits');
+  let curFilm=null, curTab='poster';
+  function renderClb(){
+    const poster=curFilm.querySelector('img').src;
+    clbImg.src = curTab==='poster' ? poster : curFilm.dataset.credits;
+    clbTP.classList.toggle('on', curTab==='poster');
+    clbTC.classList.toggle('on', curTab==='credits');
+    clbCap.textContent=curFilm.dataset.title.split(' · ')[0]+' · '+(curTab==='poster'?'海報':'幕後名單');
+  }
+  function openClb(f){
+    curFilm=f; curTab='poster'; renderClb();
+    clb.classList.add('open'); document.body.style.overflow='hidden';
+  }
+  function closeClb(){ clb.classList.remove('open'); document.body.style.overflow=''; }
+  clb.querySelector('.lb-close').addEventListener('click',closeClb);
+  clbTP.addEventListener('click',()=>{ curTab='poster'; renderClb(); });
+  clbTC.addEventListener('click',()=>{ curTab='credits'; renderClb(); });
+  clb.querySelector('.lb-prev').addEventListener('click',()=>{ curTab='poster'; renderClb(); });
+  clb.querySelector('.lb-next').addEventListener('click',()=>{ curTab='credits'; renderClb(); });
+  clb.addEventListener('click',e=>{ if(e.target===clb) closeClb(); });
+
   document.querySelectorAll('.film').forEach(f=>{
     f.addEventListener('click',()=>{
       const bvid=f.dataset.bvid;
       if(bvid){
         iframe.src='https://player.bilibili.com/player.html?bvid='+bvid+'&autoplay=1';
+        mTitle.textContent=f.dataset.title;
+        modal.classList.add('open');
+        document.body.style.overflow='hidden';
+      }else if(f.dataset.credits){
+        openClb(f);
       }else{
-        // 无公开链接：放大展示海报
         const poster=f.querySelector('img').src;
         iframe.srcdoc='<body style="margin:0;background:#000;display:flex;align-items:center;justify-content:center;height:100vh"><img src="'+poster+'" style="max-width:100%;max-height:100vh;object-fit:contain"></body>';
+        mTitle.textContent=f.dataset.title;
+        modal.classList.add('open');
+        document.body.style.overflow='hidden';
       }
-      mTitle.textContent=f.dataset.title;
-      modal.classList.add('open');
-      document.body.style.overflow='hidden';
     });
   });
   function closeModal(){
@@ -531,7 +590,7 @@
   document.getElementById('modalClose').addEventListener('click',closeModal);
   modal.addEventListener('click',e=>{ if(e.target===modal) closeModal(); });
   document.addEventListener('keydown',e=>{
-    if(e.key==='Escape'){ closeModal(); if(typeof closeLb==='function') closeLb(); if(typeof closeReel==='function') closeReel(); }
+    if(e.key==='Escape'){ closeModal(); if(typeof closeLb==='function') closeLb(); if(typeof closeReel==='function') closeReel(); if(typeof closeClb==='function') closeClb(); }
     if(lb.classList.contains('open')){
       if(e.key==='ArrowLeft') showPhoto(lbIdx-1);
       if(e.key==='ArrowRight') showPhoto(lbIdx+1);
