@@ -144,11 +144,48 @@
   .film .meta .yr{font-size:11px;letter-spacing:.3em;color:var(--red)}
   .film .meta h3{font-family:var(--serif);font-size:21px;margin:8px 0 6px;letter-spacing:.06em}
   .film .meta .role{font-size:12px;letter-spacing:.2em;color:var(--ink-dim)}
-  .film .badge{
+  .film .badge, .feature-poster .badge{
     position:absolute;top:14px;left:14px;z-index:2;
     font-size:11px;letter-spacing:.25em;color:var(--ink);
     background:rgba(11,11,13,.7);border:1px solid var(--line);padding:4px 10px;
   }
+
+  /* 焦點作品 */
+  .featured{
+    display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:26px;align-items:stretch;
+    margin-bottom:64px;
+  }
+  @media(max-width:820px){.featured{grid-template-columns:1fr;gap:34px}}
+  .featured .award{
+    display:flex;flex-direction:column;justify-content:center;gap:14px;margin:0;
+  }
+  .featured .award img{
+    width:100%;border:1px solid rgba(200,160,60,.35);display:block;
+    filter:sepia(.12) contrast(1.02);
+  }
+  .featured .award figcaption{text-align:center}
+  .featured .award strong{
+    display:block;font-family:var(--serif);font-size:17px;letter-spacing:.15em;
+    color:#d4b25f;margin-bottom:5px;
+  }
+  .featured .award span{font-size:11px;letter-spacing:.22em;color:var(--ink-dim)}
+  .feature-poster{position:relative;background:var(--bg2);border:1px solid var(--line)}
+  .feature-poster .thumb{display:block;position:relative;aspect-ratio:2/3;overflow:hidden}
+  .feature-poster .thumb img{
+    width:100%;height:100%;object-fit:cover;display:block;
+    filter:saturate(.95) contrast(1.03);
+    transition:transform .8s cubic-bezier(.2,.8,.2,1);
+  }
+  .feature-poster:hover .thumb img{transform:scale(1.04)}
+  .feature-poster .film-badge{left:auto;right:14px;color:#d4b25f;border-color:rgba(200,160,60,.45)}
+  .feature-poster .meta{padding:20px 20px 26px;text-align:center}
+  .feature-poster .meta h3{font-family:var(--serif);font-size:24px;margin-bottom:8px}
+  .feature-poster .film-note{color:#d4b25f;letter-spacing:.18em;margin-top:10px}
+  .featured .play{
+    position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    background:rgba(5,5,7,.25);transition:background .4s;
+  }
+  .feature-poster:hover .play{background:rgba(5,5,7,.05)}
 
   /* ===== 照片 ===== */
   .photos{columns:3;column-gap:16px}
@@ -339,6 +376,34 @@
   <div class="sec-head">
     <span class="no">02</span><h2>製片作品</h2><span class="en">PRODUCED / VFX</span>
   </div>
+
+  <!-- 焦點作品：終鳴 -->
+  <div class="featured">
+    <figure class="award">
+      <img src="award-experimental.jpg" alt="羅馬國際電影獎 最佳實驗片 獎狀" loading="lazy">
+      <figcaption><strong>最佳實驗片</strong><span>Best Experimental · 羅馬國際電影獎 2025.04</span></figcaption>
+    </figure>
+
+    <article class="feature-poster" data-title="《終鳴 Final Ringing》 · 製片人 · 35mm 膠片拍攝">
+      <span class="badge">製片人</span>
+      <span class="badge film-badge">35mm 膠片</span>
+      <a class="thumb" href="https://youtu.be/11OH8kwyRII" target="_blank" rel="noopener">
+        <img src="poster-final-ringing.jpg" alt="《終鳴》海報" loading="lazy">
+        <div class="play"><span><svg width="20" height="20" viewBox="0 0 24 24" fill="#e8e6e1"><path d="M8 5v14l11-7z"/></svg></span></div>
+      </a>
+      <div class="meta">
+        <h3>終鳴 <span style="font-size:13px;color:var(--ink-dim)">Final Ringing</span></h3>
+        <p class="role">製片人 · 劇情短片（廖銘昊編導 / 北京電影學院）</p>
+        <p class="role film-note">全片以 35mm 膠片拍攝 · 點擊海報觀看影片 ↗</p>
+      </div>
+    </article>
+
+    <figure class="award">
+      <img src="award-director.jpg" alt="羅馬國際電影獎 最佳導演 獎狀" loading="lazy">
+      <figcaption><strong>最佳導演</strong><span>Best Director · 羅馬國際電影獎 2025.04</span></figcaption>
+    </figure>
+  </div>
+
   <div class="films">
     <article class="film" data-credits="credits-biaoren.jpg" data-title="《鏢人：風起大漠 Blades of the Guardians》 2026 · 院線電影 · 視效製片 · 點開可查看幕後名單">
       <span class="badge">視效製片</span>
